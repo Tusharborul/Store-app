@@ -1,0 +1,57 @@
+### LocalDukaan API
+@baseUrl = http://localhost:5000/api
+@token = {{login.response.body.data.token}}
+
+### Health
+GET http://localhost:5000/api/health
+
+### Login — Admin (Vikram)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "vikram.sharma@localdukaan.in",
+  "password": "Admin@123"
+}
+
+### Login — Customer (Arjun)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "arjun.nair@gmail.com",
+  "password": "User@12345"
+}
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Karan Singh Malhotra",
+  "email": "karan.malhotra@gmail.com",
+  "password": "Test@1234",
+  "address": "H.No. 18, Sector 22, Chandigarh, Punjab 160022"
+}
+
+### Admin stats
+GET {{baseUrl}}/admin/stats
+Authorization: Bearer {{token}}
+
+### Stores — search Surat
+GET {{baseUrl}}/stores?address=Surat
+Authorization: Bearer {{token}}
+
+### Rate shop
+POST {{baseUrl}}/ratings/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ratingValue": 4
+}
+
+### Owner dashboard
+GET {{baseUrl}}/stores/owner/dashboard
+Authorization: Bearer {{token}}
